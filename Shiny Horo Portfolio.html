@@ -1,0 +1,319 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Shiny Horo Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: a risograph zine about film. Two inks (pink, blue) overprint on paper. Storyboard hero, poster-style project spreads, ticket stubs for films and events, end credits for awards. Single print look in both themes. */
+:root {
+  --paper: #f3f2ec;
+  --ink: #1b1a2e;
+  --pink: #ff4fa3;
+  --blue: #1f5bd8;
+  --yellow: #ffd23f;
+  --soft: #5b5870;
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "Work Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 1.02rem; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+/* paper grain */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .22; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0 0.15  0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 2.5rem 3rem; }
+a { color: inherit; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.mono { font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ---------- HERO ---------- */
+.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; border-bottom: 2px solid var(--ink); padding-bottom: .6rem; }
+.hero { padding-top: 1.5rem; }
+.riso { position: relative; font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .82; letter-spacing: -.01em; margin: 0; }
+.riso .l { display: block; }
+.riso .pink { color: var(--pink); mix-blend-mode: multiply; }
+.riso .blue { position: absolute; inset: 0; color: var(--blue); mix-blend-mode: multiply; transform: translate(.045em, .03em); }
+.hero h1 { font-size: clamp(4.4rem, 19vw, 15.5rem); }
+.hero-grid { display: grid; gap: 1.75rem; grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem; align-items: end; }
+@media (min-width: 860px) { .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 3rem; } }
+.lede { font-size: clamp(1.1rem, 2.2vw, 1.35rem); line-height: 1.45; margin: 0 0 1.25rem; max-width: 34ch; font-weight: 500; }
+.lede mark { background: linear-gradient(transparent 55%, var(--yellow) 55%); color: inherit; padding: 0 .1em; }
+.cta { display: flex; flex-wrap: wrap; gap: .6rem; }
+.btn { font-family: var(--mono); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; text-decoration: none; padding: .7rem 1rem; border: 2px solid var(--ink); background: var(--paper); box-shadow: 4px 4px 0 var(--ink); }
+.btn.go { background: var(--pink); }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--blue); }
+
+/* storyboard */
+.board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+@media (min-width: 560px) { .board { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 860px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.panel { margin: 0; }
+.shot { position: relative; aspect-ratio: 16 / 10; max-width: 100%; border: 2px solid var(--ink); overflow: hidden; background: var(--paper); }
+.shot .dots { position: absolute; inset: 0; background-image: radial-gradient(var(--c) 32%, transparent 34%); background-size: 9px 9px; opacity: .9; mix-blend-mode: multiply; }
+.shot .shape { position: absolute; mix-blend-mode: multiply; }
+.panel figcaption { display: flex; justify-content: space-between; gap: .5rem; margin-top: .3rem; font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; }
+.p1 .dots { --c: var(--blue); clip-path: polygon(0 62%, 100% 48%, 100% 100%, 0 100%); }
+.p1 .sun { width: 26%; aspect-ratio: 1; border-radius: 50%; background: var(--pink); left: 60%; top: 14%; }
+.p2 .dots { --c: var(--pink); }
+.p2 .face { width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--blue); left: 27%; top: 22%; }
+.p2 .eye { width: 7%; aspect-ratio: 1; border-radius: 50%; background: var(--paper); top: 44%; }
+.p3 .dots { --c: var(--blue); clip-path: polygon(0 0, 55% 0, 35% 100%, 0 100%); }
+.p3 .arrow { left: 42%; top: 40%; width: 46%; height: 6px; background: var(--ink); }
+.p3 .arrow::after { content: ""; position: absolute; right: -2px; top: -9px; border-left: 16px solid var(--ink); border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+.p3 .box { width: 22%; height: 34%; background: var(--pink); left: 12%; top: 33%; }
+.p4 { }
+.p4 .shot { background: var(--ink); color: var(--paper); display: grid; place-items: center; }
+.p4 .shot span { font-family: var(--display); font-weight: 900; font-size: clamp(1.6rem, 4vw, 2.6rem); letter-spacing: .04em; color: var(--yellow); }
+@media (prefers-reduced-motion: no-preference) {
+  .panel { animation: advance .7s cubic-bezier(.2,.8,.2,1) both; }
+  .panel:nth-child(2) { animation-delay: .12s; } .panel:nth-child(3) { animation-delay: .24s; } .panel:nth-child(4) { animation-delay: .36s; }
+  @keyframes advance { from { transform: translateX(14px); } to { transform: none; } }
+  .btn { transition: transform .12s, box-shadow .12s; }
+}
+
+/* ---------- SECTION HEADS ---------- */
+.sec { margin-top: 4.5rem; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 2px solid var(--ink); padding-bottom: .4rem; margin-bottom: 1.75rem; }
+.sec-head h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: .9; margin: 0; }
+
+/* ---------- POSTER SPREADS ---------- */
+.spread { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); margin-bottom: 3rem; }
+@media (min-width: 860px) {
+  .spread { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2.75rem; align-items: start; }
+  .spread.flip .poster { order: 2; }
+}
+.poster { position: relative; border: 2px solid var(--ink); aspect-ratio: 4 / 5; max-width: 100%; overflow: hidden; background: var(--bg); padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 8px 8px 0 var(--ink); }
+.poster .halftone { position: absolute; inset: 0; background-image: radial-gradient(var(--dot) 30%, transparent 32%); background-size: 12px 12px; mix-blend-mode: multiply; opacity: .55; }
+.poster .blob { position: absolute; border-radius: 50%; mix-blend-mode: multiply; }
+.poster .top, .poster .bottom { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: .5rem; }
+.poster h3 { position: relative; z-index: 1; margin: 0; font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .82; font-size: clamp(3.4rem, 10vw, 6.2rem); letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+.poster.pinkp { --bg: var(--pink); --dot: var(--blue); }
+.poster.bluep { --bg: var(--blue); --dot: var(--pink); }
+.poster.bluep h3, .poster.bluep .mono { color: var(--paper); }
+.poster.yelp { --bg: var(--yellow); --dot: var(--pink); }
+.poster.inkp { --bg: var(--ink); --dot: var(--yellow); }
+.poster.inkp .halftone { mix-blend-mode: screen; opacity: .35; }
+.poster.inkp h3 { color: var(--yellow); }
+.poster.inkp .mono { color: var(--paper); }
+.sticker { position: absolute; z-index: 2; right: 1rem; top: 16%; transform: rotate(8deg); background: var(--paper); border: 2px solid var(--ink); padding: .4rem .7rem; font-family: var(--mono); font-weight: 700; font-size: .78rem; text-transform: uppercase; }
+
+.notes .kicker { font-size: clamp(1.25rem, 2.6vw, 1.6rem); font-weight: 600; line-height: 1.3; margin: 0 0 1rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.4rem; }
+.tag { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; border: 1.5px solid var(--ink); padding: .2rem .5rem; border-radius: 999px; }
+.beats { display: grid; gap: 1rem; margin: 0; }
+.beats div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .75rem; border-top: 1.5px dashed var(--ink); padding-top: .7rem; }
+.beats dt { font-family: var(--mono); font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--blue); padding-top: .2rem; }
+.beats dd { margin: 0; }
+.links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+
+/* ---------- TICKET STUBS ---------- */
+.stubs { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .stubs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stub {
+  position: relative; display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); background: var(--paper); border: 2px solid var(--ink);
+}
+.stub .side { border-right: 2px dashed var(--ink); background: var(--c); display: grid; place-items: center; }
+.stub .side span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--display); font-weight: 900; font-size: 1.6rem; letter-spacing: .06em; color: var(--ink); }
+.stub .main { padding: 1rem 1.15rem 1.1rem; }
+.stub h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.75rem; line-height: .95; margin: .35rem 0 .5rem; }
+.stub p { margin: 0; font-size: .96rem; }
+.stub::before, .stub::after { content: ""; position: absolute; left: calc(4.2rem - 11px); width: 20px; height: 20px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+.stub::before { top: -11px; clip-path: inset(50% 0 0 0); }
+.stub::after { bottom: -11px; clip-path: inset(0 0 50% 0); }
+
+/* ---------- CREDITS ---------- */
+.credits { background: var(--ink); color: var(--paper); border: 2px solid var(--ink); padding: 2.5rem 1.25rem; display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) { .credits { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 3rem; gap: 3.5rem; } }
+.credits p { margin: 0 0 1rem; max-width: 52ch; }
+.credits .big { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: .95; color: var(--yellow); margin-bottom: 1.25rem; }
+.roll { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; text-align: center; }
+.roll li { display: grid; gap: .15rem; }
+.roll .role { font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--pink); }
+.roll .what { font-family: var(--display); font-weight: 600; font-size: 1.35rem; letter-spacing: .03em; text-transform: uppercase; line-height: 1.05; }
+.roll .n { font-family: var(--mono); font-size: .72rem; opacity: .75; font-variant-numeric: tabular-nums; }
+
+/* ---------- FOOTER ---------- */
+footer { margin-top: 4rem; }
+footer .riso { font-size: clamp(2.6rem, 9vw, 7rem); }
+footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 2px solid var(--ink); margin-top: 1rem; padding-top: .8rem; }
+.email { font-family: var(--mono); font-weight: 700; font-size: clamp(.95rem, 2.4vw, 1.15rem); user-select: all; }
+</style>
+
+<div class="wrap">
+  <div class="topbar">
+    <span class="mono">Portfolio · Vol. 01</span>
+    <span class="mono">Film / Brand / AI</span>
+    <span class="mono">Itanagar → Varanasi → Delhi</span>
+  </div>
+
+  <header class="hero">
+    <h1 class="riso" aria-label="Shiny Horo">
+      <span class="pink" aria-hidden="true"><span class="l">Shiny</span><span class="l">Horo</span></span>
+      <span class="blue" aria-hidden="true"><span class="l">Shiny</span><span class="l">Horo</span></span>
+    </h1>
+    <div class="hero-grid">
+      <div>
+        <p class="lede">I founded <mark>DearLore</mark>, an AI story app. I also make short films, build brands for small businesses and design AI tools for filmmakers. Engineer from IIT (BHU), finishing my MBA at XLRI.</p>
+        <div class="cta">
+          <a class="btn go" href="https://dearlore.me">Play DearLore</a>
+          <a class="btn" href="https://youtu.be/shkzZa_qf6Y">▶ FramePilot demo</a>
+          <a class="btn" href="https://www.linkedin.com/in/shinyhoro/">LinkedIn</a>
+          <a class="btn" href="https://devpost.com/horoshiny">Devpost</a>
+        </div>
+      </div>
+      <div class="board" aria-label="Storyboard">
+        <figure class="panel p1"><div class="shot"><div class="dots"></div><div class="shape sun"></div></div><figcaption><span>01 Wide</span><span>Establish</span></figcaption></figure>
+        <figure class="panel p2"><div class="shot"><div class="dots"></div><div class="shape face"></div><div class="shape eye" style="left:38%"></div><div class="shape eye" style="left:54%"></div></div><figcaption><span>02 Close-up</span><span>Who</span></figcaption></figure>
+        <figure class="panel p3"><div class="shot"><div class="dots"></div><div class="shape box"></div><div class="shape arrow"></div></div><figcaption><span>03 Pan</span><span>Move</span></figcaption></figure>
+        <figure class="panel p4"><div class="shot"><span>CUT.</span></div><figcaption><span>04 Cut</span><span>Land it</span></figcaption></figure>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Selected work</h2><span class="mono">4 projects</span></div>
+
+    <article class="spread">
+      <div class="poster inkp">
+        <div class="halftone"></div>
+        <div class="blob" style="width:75%;aspect-ratio:1;background:var(--pink);left:-20%;top:-14%;opacity:.9"></div>
+        <div class="blob" style="width:45%;aspect-ratio:1;background:var(--blue);right:-8%;bottom:16%;opacity:.95"></div>
+        <div class="top"><span class="mono">2026</span><span class="mono">Founder</span></div>
+        <div class="sticker">New story daily</div>
+        <h3>Dear<br>Lore</h3>
+        <div class="bottom"><span class="mono">You're the main character</span><span class="mono">AI stories</span></div>
+      </div>
+      <div class="notes">
+        <p class="kicker">An AI story app where you're the main character. I founded it, built it and art-directed it.</p>
+        <div class="tags"><span class="tag">Solo founder</span><span class="tag">Characters + worlds</span><span class="tag">Instagram + Reddit launch</span></div>
+        <dl class="beats">
+          <div><dt>Brief</dt><dd>AI chat stories forget things, repeat themselves and go nowhere. Make one that feels like a real story, with plot, place and characters you remember.</dd></div>
+          <div><dt>Idea</dt><dd>40 original characters rooted in real places. An architecture student in Ahmedabad who has told his friends you're his date. A painter in a rainy Coonoor cottage. A woman stuck in an old Ballard Estate lift with a stolen file. Plus fantasy and sci-fi worlds.</dd></div>
+          <div><dt>My part</dt><dd>Built the product solo in about two weeks. Created the characters and opening scenes, and art-directed a gouache illustration style made with AI tools. Ran Four Courts on Instagram: viewers picked one of four fairy courts, got a passcode, and unlocked a different story path in the app.</dd></div>
+          <div><dt>Got wrong</dt><dd>Launch day on 2 November brought about 330 Reel views and zero sign-ups. Readers on Reddit said they wouldn't log in before trying, so I shipped guest play within 24 hours.</dd></div>
+          <div><dt>Then</dt><dd>Long open-ended stories asked too much of new players, so I turned DearLore into a daily game. DearLore Daily went live on 13 November: one short story challenge a day, won in seven replies or fewer, with weekly character arcs, difficulty stars, a "best possible" score and spoiler-free share cards, like Wordle for stories.</dd></div>
+          <div><dt>Result</dt><dd>Six sign-ups so far, a feature shipped almost every day from player feedback, and an application in to Y Combinator.</dd></div>
+        </dl>
+        <div class="links">
+          <a class="btn go" href="https://dearlore.me">Play today's challenge</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="spread flip">
+      <div class="poster pinkp">
+        <div class="halftone"></div>
+        <div class="blob" style="width:70%;aspect-ratio:1;background:var(--yellow);right:-18%;top:-10%"></div>
+        <div class="top"><span class="mono">2026</span><span class="mono">Gemini · Veo 3.1</span></div>
+        <div class="sticker">10K+ participants</div>
+        <h3>Frame<br>Pilot</h3>
+        <div class="bottom"><span class="mono">Storyboard → video</span><span class="mono">AI agent</span></div>
+      </div>
+      <div class="notes">
+        <p class="kicker">An AI agent that turns a filmmaker's storyboard into a cinematic video.</p>
+        <div class="tags"><span class="tag">Google Cloud Agentic Cinema Hackathon</span><span class="tag">Vertex AI</span><span class="tag">UX + prompt design</span></div>
+        <dl class="beats">
+          <div><dt>Brief</dt><dd>Help a filmmaker go from sketched panels to moving shots without a production crew.</dd></div>
+          <div><dt>Idea</dt><dd>Read each panel the way a director would, plan the camera motion, then hand Veo a shot it can actually render.</dd></div>
+          <div><dt>My part</dt><dd>Owned the end-to-end experience and the multimodal prompt design. Built the motion-planning logic so it works across very different storyboard styles.</dd></div>
+          <div><dt>Choices</dt><dd>Video generation is slow and paid, so I added a free motion preview and an approval step before any render. When characters were misread or videos went missing, I rebuilt the flow around field-level recovery and resumable polling.</dd></div>
+        </dl>
+        <div class="links">
+          <a class="btn go" href="https://youtu.be/shkzZa_qf6Y">▶ Demo</a>
+          <a class="btn" href="https://devpost.com/software/framepilot">Devpost</a>
+          <a class="btn" href="https://github.com/horoshiny/framepilot-agentic-cinema">GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="spread">
+      <div class="poster yelp">
+        <div class="halftone"></div>
+        <div class="blob" style="width:80%;aspect-ratio:1;background:var(--blue);left:-25%;bottom:-20%;opacity:.85"></div>
+        <div class="top"><span class="mono">2026</span><span class="mono">CGEIL</span></div>
+        <div class="sticker">Under ₹200</div>
+        <h3>Silai<br>Setu</h3>
+        <div class="bottom"><span class="mono">सिलाई सेतु</span><span class="mono">Rural brand</span></div>
+      </div>
+      <div class="notes">
+        <p class="kicker">A brand and outreach model for five women home tailors.</p>
+        <div class="tags"><span class="tag">WhatsApp</span><span class="tag">6 Hindi posters</span><span class="tag">4-channel outreach</span></div>
+        <dl class="beats">
+          <div><dt>Brief</dt><dd>Help home tailors find customers beyond their own village, on a budget close to zero.</dd></div>
+          <div><dt>Idea</dt><dd>Meet buyers where they already are. A WhatsApp-led storefront, plus a printed catalogue for people who never open a link.</dd></div>
+          <div><dt>My part</dt><dd>Named and shaped the model, designed a 6-poster Hindi catalogue, and planned outreach to reach 2 to 3 villages for under ₹200.</dd></div>
+          <div><dt>Result</dt><dd>A business plan projecting a 48% income rise per woman in four months, from ₹1,250 to ₹1,850 a month.</dd></div>
+        </dl>
+      </div>
+    </article>
+
+    <article class="spread flip">
+      <div class="poster bluep">
+        <div class="halftone"></div>
+        <div class="blob" style="width:60%;aspect-ratio:1;background:var(--pink);right:-10%;bottom:12%"></div>
+        <div class="top"><span class="mono">2023</span><span class="mono">Websolvers</span></div>
+        <div class="sticker">+30% engagement</div>
+        <h3>Small<br>brands,<br>big shelf</h3>
+        <div class="bottom"><span class="mono">Identity · Packaging</span><span class="mono">Social</span></div>
+      </div>
+      <div class="notes">
+        <p class="kicker">Rebrands, packaging and social for 3+ small businesses.</p>
+        <div class="tags"><span class="tag">Figma</span><span class="tag">Illustrator</span><span class="tag">Google Analytics</span></div>
+        <dl class="beats">
+          <div><dt>Brief</dt><dd>Make local businesses look as considered as the brands they compete with on the shelf and in the feed.</dd></div>
+          <div><dt>My part</dt><dd>Worked in a 3-person team on the rebrands and designed 15+ packaging mockups. Advised on Instagram and LinkedIn using each brand's own analytics.</dd></div>
+          <div><dt>Result</dt><dd>30% higher engagement on the rebranded work, and 20% growth in followers and content reach.</dd></div>
+        </dl>
+      </div>
+    </article>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Now showing</h2><span class="mono">Film + events</span></div>
+    <div class="stubs">
+      <article class="stub" style="--c: var(--pink)"><div class="side"><span>2023</span></div><div class="main"><span class="mono">Inter-IIT Cultural Meet</span><h3>2nd place · 51-hour short film</h3><p>Concept to final cut in 51 hours, up against teams from IITs across India.</p></div></article>
+      <article class="stub" style="--c: var(--yellow)"><div class="side"><span>2021</span></div><div class="main"><span class="mono">India Film Project</span><h3>Top 100 film · co-writer</h3><p>Co-wrote a short that placed in the Top 100 at India Film Project, a national film festival.</p></div></article>
+      <article class="stub" style="--c: var(--blue)"><div class="side"><span>2022</span></div><div class="main"><span class="mono">FMC Weekend · IIT (BHU)</span><h3>25+ film and design events</h3><p>Led 30+ people to run India's largest student digital arts fest. 10,000+ visitors in 3 days, with Fujifilm and Nikon on board, and workshops on 3D animation and generative AI.</p></div></article>
+      <article class="stub" style="--c: var(--pink)"><div class="side"><span>2025</span></div><div class="main"><span class="mono">ATOM Media Club · XLRI</span><h3>Campus video team</h3><p>One of 5 picked from 180 applicants. I shoot and edit coverage of 100+ student events in Premiere Pro.</p></div></article>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Credits</h2><span class="mono">About</span></div>
+    <div class="credits">
+      <div>
+        <p class="big">Find the simple story. Then make it well.</p>
+        <p>I grew up in Itanagar, Arunachal Pradesh, studied engineering at IIT (BHU), and I'm now finishing a PGDM in Business Management at XLRI.</p>
+        <p>In a film the story lives in the first ten seconds. In a brand it's the one line a customer remembers. In a product it's the moment a user gets what the thing is for. That's the part I care about most.</p>
+      </div>
+      <ul class="roll">
+        <li><span class="role">Winner</span><span class="what">Harvard Project for Asian &amp; International Relations</span><span class="n">Impact Challenge · 2022</span></li>
+        <li><span class="role">Global semi-finalist</span><span class="what">Hult Prize</span><span class="n">2023</span></li>
+        <li><span class="role">National finalist</span><span class="what">Capgemini L'Innovateur 9.0</span><span class="n">Top 9 of 1,236 · 2026</span></li>
+        <li><span class="role">National semi-finalist</span><span class="what">Microsoft AI Unlocked</span><span class="n">Top 54 of 250 · 2026</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="riso" aria-label="Let's make something">
+      <span class="pink" aria-hidden="true"><span class="l">Let's make</span><span class="l">something.</span></span>
+      <span class="blue" aria-hidden="true"><span class="l">Let's make</span><span class="l">something.</span></span>
+    </div>
+    <div class="row">
+      <span class="email">horoshiny@gmail.com</span>
+      <span class="mono">+91 89532 86837 · <a href="https://www.linkedin.com/in/shinyhoro/">LinkedIn</a> · <a href="https://github.com/horoshiny">GitHub</a></span>
+    </div>
+  </footer>
+</div>
+
+</body></html>
